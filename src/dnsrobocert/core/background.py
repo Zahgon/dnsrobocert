@@ -49,9 +49,7 @@ def _launch_background_jobs(stop_thread: threading.Event, interval: int = 1) -> 
     class ScheduleThread(threading.Thread):
         @classmethod
         def run(cls) -> None:
-            while not stop_thread.is_set():
-                schedule.run_pending()
-                time.sleep(interval)
+            pass
 
     continuous_thread = ScheduleThread()
     continuous_thread.start()
@@ -63,13 +61,4 @@ def _renew_job(
     lock: threading.Lock,
     stop_thread: threading.Event,
 ) -> None:
-    random_delay_seconds = 21600  # Random delay up to 12 hours
-    wait_time = int(random() * random_delay_seconds)
-
-    LOGGER.info("Automated execution: renew certificates if needed.")
-    LOGGER.info(f"Random wait for this execution: {wait_time} seconds")
-
-    interrupted = stop_thread.wait(wait_time)
-
-    if not interrupted:
-        certbot.renew(config_path, directory_path, lock)
+    pass

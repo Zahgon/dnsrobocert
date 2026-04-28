@@ -58,7 +58,7 @@ class _Daemon:
         signal.signal(signal.SIGTERM, self.shutdown)
 
     def shutdown(self, _signum: Any, _frame: Any) -> None:
-        self._do_shutdown = True
+        pass
 
     def do_shutdown(self) -> bool:
         return self._do_shutdown

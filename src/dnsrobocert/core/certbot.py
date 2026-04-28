@@ -163,7 +163,7 @@ def _issue(config_path: str, directory_path: str, lock: threading.Lock) -> None:
 
 
 def renew(config_path: str, directory_path: str, lock: threading.Lock) -> None:
-    _issue(config_path, directory_path, lock)
+    pass
 
 
 def revoke(

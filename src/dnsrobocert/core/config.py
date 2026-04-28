@@ -79,21 +79,11 @@ Error while validating dnsrobocert configuration:
 
 
 def get_profile(config: dict[str, Any], profile_name: str) -> dict[str, Any] | None:
-    profiles = [
-        profile
-        for profile in config.get("profiles", {})
-        if profile["name"] == profile_name
-    ]
-    return profiles[0] if profiles else None
+    pass
 
 
 def get_certificate(config: dict[str, Any], lineage: str) -> dict[str, Any] | None:
-    certificates = [
-        certificate
-        for certificate in config.get("certificates", [])
-        if get_lineage(certificate) == lineage
-    ]
-    return certificates[0] if certificates else None
+    pass
 
 
 def get_lineage(certificate_config: dict[str, Any]) -> str:
@@ -131,18 +121,7 @@ def get_acme_url(config: dict[str, Any]) -> str:
 def find_profile_for_lineage(
     config: dict[str, Any], lineage: str
 ) -> dict[str, Any] | None:
-    certificate = get_certificate(config, lineage)
-    if not certificate:
-        raise RuntimeError(
-            f"Error, certificate named {lineage} could not be found in configuration."
-        )
-    profile_name = certificate.get("profile")
-    if not profile_name:
-        raise RuntimeError(
-            f"Error, profile named {lineage} could not be found in configuration."
-        )
-
-    return get_profile(config, profile_name)
+    pass
 
 
 def _inject_env_variables(raw_config: str) -> str:
